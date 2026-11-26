@@ -9,6 +9,7 @@ var FEATURED = [
   { name: 'Pluck',                  label: 'Sound Toy',                  labelFr: 'Jouet Sonore' },
   { name: 'Idle Car',               label: 'Game',                       labelFr: 'Jeu' },
   { name: 'Wild Destroyer',         label: 'Generative Interface',       labelFr: 'Interface Générative' },
+  { name: 'Chroniques Parallèles',  label: '3D Animation',               labelFr: 'Animation 3D' },
   { name: 'Greenlab',               label: '3D Poster',                  labelFr: 'Affiche 3D' },
   { name: 'Gallium Switch',         label: 'Installation',               labelFr: 'Installation' }
 ];
@@ -56,6 +57,7 @@ var LANDING = [
   { name: 'Camille',                src: './covers/camille.mp4',    href: 'projects/camille.html',                size: '94%',  mobileSize: '105%',  nudge: '-2vh' },
   { name: 'Tristan-Linder.ch',      src: './covers/tristan.mp4',    href: 'projects/tristan-linder-ch.html',      size: '77%',  mobileSize: '85%',   nudge: '-2vh' },
   { name: 'Pluck',                  src: './covers/pluck.mp4',      href: 'projects/pluck.html',                  size: '80%',  mobileSize: '95%',   nudge: '-2vh' },
+  { name: 'Chroniques Parallèles',  src: './covers/chroniques.mp4', href: 'projects/chroniques-paralleles.html',  size: '85%',  mobileSize: '85%',   nudge: '-2vh' },
   { name: 'Wild Destroyer',         src: './covers/wild.mp4',       href: 'projects/wild-destroyer.html',         size: '78%',  mobileSize: '55%',   nudge: '-2vh' }
 ];
 
