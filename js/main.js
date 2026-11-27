@@ -59,6 +59,7 @@ var lineContact = document.getElementById('line-contact');
 var workBtn     = document.getElementById('work-btn');
 var sign        = document.getElementById('sign');
 var list        = document.getElementById('list');
+var listScroll  = document.getElementById('list-scroll');
 var listIsOpen  = false;
 
 /* ── Landing Carousel ── */
@@ -359,8 +360,8 @@ function revealSub(sub, targetH, durMs) {
     overflow = Math.min(overflow, Math.max(0, btn.getBoundingClientRect().top - topLineY));
   }
 
-  var startY = window.scrollY;
-  var maxFin = (document.documentElement.scrollHeight + targetH) - window.innerHeight;
+  var startY = listScroll.scrollTop;
+  var maxFin = (listScroll.scrollHeight + targetH) - listScroll.clientHeight;
   var delta  = Math.min(startY + overflow, maxFin) - startY;
   if (delta < 2) return;
 
@@ -383,13 +384,13 @@ function revealSub(sub, targetH, durMs) {
     if (t0 === null) t0 = ts;
     var p = Math.min((ts - t0) / durMs, 1);
     if (p < 1) {
-      window.scrollTo(0, startY + delta * adouci(p));
+      listScroll.scrollTop = startY + delta * adouci(p);
       requestAnimationFrame(pas);
     } else {
       /* Dernière image : la mise en page est définitive, on pose la valeur
          exacte en la bornant au maximum réel. */
-      var maxReel = document.documentElement.scrollHeight - window.innerHeight;
-      window.scrollTo(0, Math.min(startY + delta, maxReel));
+      var maxReel = listScroll.scrollHeight - listScroll.clientHeight;
+      listScroll.scrollTop = Math.min(startY + delta, maxReel);
     }
   }
   requestAnimationFrame(pas);
@@ -533,7 +534,7 @@ function sync() {
      Les nudge restent utiles pour les écarts d'une vidéo à l'autre. */
   landingCarousel.style.top = Math.round(midY + NUDGE_COMP * vh) + 'px';
 
-  if (list.style.display !== 'none') {
+  if (listScroll.style.display !== 'none') {
     list.style.paddingTop    = Math.ceil(topLineY) + 'px';
     list.style.paddingBottom = Math.ceil(vh - botLineY) + 'px';
   }
@@ -564,10 +565,13 @@ window.addEventListener('resize', function () {
   applyLandingSizes();
 });
 
+/* Le défilement a lieu dans le conteneur, plus dans le document. Conservé
+   par sécurité : la fenêtre ne changeant plus de taille, ce recalcul ne
+   devrait jamais rien modifier. */
 var scrollTimer = null;
-window.addEventListener('scroll', function () {
+listScroll.addEventListener('scroll', function () {
   clearTimeout(scrollTimer);
-  scrollTimer = setTimeout(sync, 150);   /* uniquement à l'arrêt du scroll */
+  scrollTimer = setTimeout(sync, 150);
 }, { passive: true });
 
 if (document.fonts && document.fonts.ready) {
@@ -612,9 +616,10 @@ workBtn.addEventListener('click', function () {
 
   if (next) {
     listIsOpen = true;
-    list.style.display = 'block';
+    listScroll.style.display = 'block';
     sync();
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    listScroll.scrollTop = 0;
+    listScroll.focus({ preventScroll: true });   /* défilement au clavier */
     resetItems();
     var openItemCount = list.querySelectorAll('.proj:not(.proj-sub), .cat-btn').length;
     var openDur       = (openItemCount - 1) * 0.015 + 0.18;
@@ -655,10 +660,10 @@ workBtn.addEventListener('click', function () {
     closeTimer = setTimeout(function () {
       closeTimer = null;
       listIsOpen = false;
-      list.style.display = 'none';
+      listScroll.style.display = 'none';
       resetItems();
       closeAllCategories();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      listScroll.scrollTop = 0;
     }, closeDur * 1000 + 16);
   }
 });

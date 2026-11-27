@@ -49,8 +49,14 @@
   <button id="landing-next">→</button>
   <div id="landing-name"></div>
 
-  <!-- Liste de projets (scrollable) -->
-  <div id="list"></div>
+  <!-- Liste de projets.
+       Elle défile dans son propre conteneur, pas dans le document. Le document
+       ne défile donc jamais, ce qui empêche la barre d'adresse de Safari iOS de
+       se rétracter — et c'est ce mouvement de barre qui déplaçait tout ce qui
+       est ancré au bas de la fenêtre (ligne de Contact, masque, copyright). -->
+  <div id="list-scroll" tabindex="-1">
+    <div id="list"></div>
+  </div>
 
   <script src="./js/lang.js"></script>
   <script src="./js/main.js"></script>

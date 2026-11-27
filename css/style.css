@@ -276,12 +276,32 @@ a, button {
   pointer-events: none;
 }
 
-#list {
+/* Le conteneur de défilement de la liste. C'est lui qui porte le display
+   none/block (piloté par le bouton Work), et c'est lui qui défile.
+   overscroll-behavior: contain empêche le défilement de se propager au
+   document une fois arrivé en bout de course. */
+#list-scroll {
   display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  z-index: 10;
+  /* tabindex="-1" dans le HTML + focus à l'ouverture : la barre espace et les
+     flèches continuent de faire défiler la liste, comme quand c'était le
+     document qui défilait. Pas de contour visible, ce n'est pas un contrôle. */
+  outline: none;
+}
+
+#list {
   font-size: 32px;
   font-weight: 300;
   position: relative;
-  z-index: 10;
 }
 
 @keyframes proj-in {
