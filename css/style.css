@@ -249,7 +249,9 @@ a, button {
 #landing-next {
   position: fixed;
   transform: translateY(-50%);
-  font-size: 20px;
+  /* Taille commune avec .back-link : le site n'a que deux tailles de flèche,
+     celle-ci pour la navigation principale, 18px pour les carousels projet. */
+  font-size: 29px;
   font-weight: 300;
   color: #000;
   opacity: 0.3;
@@ -489,7 +491,7 @@ a, button {
   position: fixed;
   top: 3vh;
   left: var(--m);
-  font-size: 32px;
+  font-size: 29px;   /* même taille que les flèches du carousel d'accueil */
   font-weight: 300;
   color: #000;
   text-decoration: none;
@@ -598,9 +600,13 @@ a, button {
   font-family: inherit;
   font-size: 18px;
   font-weight: 300;
-  padding: 0;
   color: #000;
   -webkit-tap-highlight-color: transparent;
+  /* Zone cliquable élargie autour de la flèche. La marge négative annule
+     exactement le padding dans le calcul de mise en page : la zone grandit,
+     la position visuelle des flèches et du compteur ne bouge pas d'un pixel. */
+  padding: 12px 18px;
+  margin:  -12px -18px;
 }
 
 .carousel-counter {

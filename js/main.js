@@ -5,17 +5,17 @@
 var FEATURED = [
   { name: 'Camille',                label: 'Wellness Electronic Device', labelFr: 'Dispositif de bien-être' },
   { name: 'Shredsauce Exploration', label: 'Edition & Interface',        labelFr: 'Édition & Interface' },
-  { name: 'Tristan-Linder.ch',      label: 'Web Design',                labelFr: 'Design Web' },
-  { name: 'Pluck',                  label: 'Sound Toy',                  labelFr: 'Jouet Sonore' },
+  { name: 'Tools',                  label: 'Web Tools',                  labelFr: 'Outils Web' },
   { name: 'Idle Car',               label: 'Game',                       labelFr: 'Jeu' },
+  { name: 'Pluck',                  label: 'Sound Toy',                  labelFr: 'Jouet Sonore' },
+  { name: 'Tristan-Linder.ch',      label: 'Web Design',                labelFr: 'Design Web' },
   { name: 'Wild Destroyer',         label: 'Generative Interface',       labelFr: 'Interface Générative' },
-  { name: 'Chroniques Parallèles',  label: '3D Animation',               labelFr: 'Animation 3D' },
-  { name: 'Greenlab',               label: '3D Poster',                  labelFr: 'Affiche 3D' },
-  { name: 'Gallium Switch',         label: 'Installation',               labelFr: 'Installation' }
+  { name: 'Chroniques Parallèles',  label: '3D Animation',               labelFr: 'Animation 3D' }
 ];
 
 var CATEGORIES = [
   { name: 'Interaction', nameFr: 'Interaction', page: 'interaction', label: 'More', labelFr: 'Plus', projects: [
+      { name: 'Gallium Switch',      label: 'Installation', labelFr: 'Installation' },
       { name: '3-2-1-0',             label: 'Webtoy',       labelFr: 'Webtoy' },
       { name: 'Webtoy Cam Lazer',    label: 'Webtoy',       labelFr: 'Webtoy' },
       { name: 'Mickey Incremental',  label: 'Game',         labelFr: 'Jeu' },
@@ -24,8 +24,13 @@ var CATEGORIES = [
       { name: 'Memoryshell',         label: '3D Memory',    labelFr: 'Mémoire 3D' }
     ]
   },
+  { name: '3D', nameFr: '3D', page: '3d', label: 'More', labelFr: 'Plus', projects: [
+      { name: 'Printer Vomit',    label: '3D Sequence',    labelFr: 'Séquence 3D' },
+      { name: 'Greenlab',         label: '3D Poster',      labelFr: 'Affiche 3D' },
+      { name: 'Systematic Noise', label: 'Science 3D Doc', labelFr: 'Doc Science 3D' }
+    ]
+  },
   { name: 'Vidéo', nameFr: 'Vidéo', page: 'video', label: 'More', labelFr: 'Plus', projects: [
-      { name: 'Systematic Noise', label: 'Science 3D Doc', labelFr: 'Doc Science 3D' },
       { name: 'Programmer',       label: 'Clip',           labelFr: 'Clip' },
       { name: 'Play',             label: 'Clip',           labelFr: 'Clip' },
       { name: 'Belle Étoile',     label: 'Visualizer',     labelFr: 'Visualiseur' },
@@ -52,13 +57,18 @@ var listIsOpen  = false;
 /* ── Landing Carousel ── */
 /* Couvertures en H.264/MP4 : décodage matériel sur tous les navigateurs,
    Safari macOS compris (qui n'a pas de décodeur VP9 matériel). */
+/* Ordre pensé pour la navigation depuis la diapositive de départ (index 0).
+   Avec 7 covers, l'index 4 est le point le plus éloigné dans les deux sens :
+   4 pas vers la droite, 3 vers la gauche. C'est là que se trouve Pluck,
+   donc la dernière atteinte quel que soit le côté choisi. */
 var LANDING = [
-  { name: 'Shredsauce Exploration', src: './covers/shredsauce.mp4', href: 'projects/shredsauce-exploration.html', size: '104%', mobileSize: '82%' },
-  { name: 'Camille',                src: './covers/camille.mp4',    href: 'projects/camille.html',                size: '94%',  mobileSize: '105%',  nudge: '-2vh' },
-  { name: 'Tristan-Linder.ch',      src: './covers/tristan.mp4',    href: 'projects/tristan-linder-ch.html',      size: '77%',  mobileSize: '85%',   nudge: '-2vh' },
-  { name: 'Pluck',                  src: './covers/pluck.mp4',      href: 'projects/pluck.html',                  size: '80%',  mobileSize: '95%',   nudge: '-2vh' },
-  { name: 'Chroniques Parallèles',  src: './covers/chroniques.mp4', href: 'projects/chroniques-paralleles.html',  size: '85%',  mobileSize: '85%',   nudge: '-2vh' },
-  { name: 'Wild Destroyer',         src: './covers/wild.mp4',       href: 'projects/wild-destroyer.html',         size: '78%',  mobileSize: '55%',   nudge: '-2vh' }
+  /* 0 — départ            */ { name: 'Shredsauce Exploration', src: './covers/shredsauce.mp4', href: 'projects/shredsauce-exploration.html', size: '104%', mobileSize: '82%' },
+  /* 1 — 1er à droite      */ { name: 'Camille',                src: './covers/camille.mp4',    href: 'projects/camille.html',                size: '94%',  mobileSize: '105%',  nudge: '-2vh' },
+  /* 2 — 2e à droite       */ { name: 'Tools',                  src: './covers/tools.mp4',      href: 'projects/tools.html',                  size: '77%',  mobileSize: '85%',   nudge: '-2vh' },
+  /* 3 — 3e à droite       */ { name: 'Chroniques Parallèles',  src: './covers/chroniques.mp4', href: 'projects/chroniques-paralleles.html',  size: '85%',  mobileSize: '85%',   nudge: '-2vh' },
+  /* 4 — 4e droite / 3e g. */ { name: 'Pluck',                  src: './covers/pluck.mp4',      href: 'projects/pluck.html',                  size: '80%',  mobileSize: '95%',   nudge: '-2vh' },
+  /* 5 — 2e à gauche       */ { name: 'Tristan-Linder.ch',      src: './covers/tristan.mp4',    href: 'projects/tristan-linder-ch.html',      size: '77%',  mobileSize: '85%',   nudge: '-2vh' },
+  /* 6 — 1er à gauche      */ { name: 'Wild Destroyer',         src: './covers/wild.mp4',       href: 'projects/wild-destroyer.html',         size: '78%',  mobileSize: '55%',   nudge: '-2vh' }
 ];
 
 var landingCarousel = document.getElementById('landing-carousel');
@@ -315,6 +325,69 @@ function slug(s) {
 })();
 
 
+/* ── Amener une catégorie ouverte dans le champ visible ────────────
+   Appelé UNE SEULE FOIS, après la fin de l'animation de hauteur. À cet
+   instant la mise en page est définitive : la mesure est donc exacte et
+   la position demandée réellement atteignable, sans écrêtage.
+
+   On ne lance rien pendant l'animation : deux mouvements simultanés
+   (hauteur qui grandit + défilement) est précisément ce qui produisait
+   des à-coups, et le défilement se faisait écrêter au maximum d'avant
+   l'ouverture, d'où des éléments qui restaient hors écran.
+
+   Trois garde-fous : on ne bouge pas si tout est déjà visible, on ne
+   descend jamais au point de faire passer le bouton de catégorie
+   au-dessus de la ligne du haut, et on ne bouge pas pour moins de 2px. */
+function revealSub(sub, targetH, durMs) {
+  /* Position finale prévue : le bas de la catégorie une fois dépliée. */
+  var botLineY = lineContact.getBoundingClientRect().top;
+  var overflow = (sub.getBoundingClientRect().bottom + targetH) - botLineY;
+  if (overflow <= 1) return;
+
+  /* Ne jamais faire passer le bouton de catégorie au-dessus de la ligne
+     du haut : on garde toujours le repère de l'endroit où l'on est. */
+  var btn = sub.parentElement && sub.parentElement.querySelector('.cat-btn');
+  if (btn) {
+    var topLineY = lineWork.getBoundingClientRect().bottom;
+    overflow = Math.min(overflow, Math.max(0, btn.getBoundingClientRect().top - topLineY));
+  }
+
+  var startY = window.scrollY;
+  var maxFin = (document.documentElement.scrollHeight + targetH) - window.innerHeight;
+  var delta  = Math.min(startY + overflow, maxFin) - startY;
+  if (delta < 2) return;
+
+  /* L'utilisateur reprend la main à tout moment : on s'efface aussitôt. */
+  var vivant = true;
+  function abandonner() { vivant = false; }
+  window.addEventListener('wheel',      abandonner, { passive: true, once: true });
+  window.addEventListener('touchstart', abandonner, { passive: true, once: true });
+  window.addEventListener('keydown',    abandonner, { once: true });
+
+  /* Quadratique entrée-sortie. Volontairement plus lente au départ que le
+     'ease' de la transition CSS : la liste grandit donc toujours plus vite
+     que le défilement ne la réclame, ce qui rend tout écrêtage impossible
+     et garantit l'absence d'à-coup. Les deux finissent ensemble. */
+  function adouci(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+
+  var t0 = null;
+  function pas(ts) {
+    if (!vivant) return;
+    if (t0 === null) t0 = ts;
+    var p = Math.min((ts - t0) / durMs, 1);
+    if (p < 1) {
+      window.scrollTo(0, startY + delta * adouci(p));
+      requestAnimationFrame(pas);
+    } else {
+      /* Dernière image : la mise en page est définitive, on pose la valeur
+         exacte en la bornant au maximum réel. */
+      var maxReel = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, Math.min(startY + delta, maxReel));
+    }
+  }
+  requestAnimationFrame(pas);
+}
+
 /* ── Helpers hauteur cat-sub ── */
 function openSub(sub) {
   var items = sub.querySelectorAll('.proj-sub');
@@ -325,10 +398,11 @@ function openSub(sub) {
   var targetH          = sub.offsetHeight;
   sub.style.height     = '0px';
   sub.offsetHeight;
-  var futureScrollH    = document.body.scrollHeight + targetH;
   sub.style.transition = 'height ' + dur.toFixed(3) + 's ease';
   sub.style.height     = targetH + 'px';
-  window.scrollTo({ top: futureScrollH, behavior: 'smooth' });
+
+  /* Démarre en même temps que l'animation de hauteur, pas après. */
+  revealSub(sub, targetH, dur * 1000);
 
   setTimeout(function () {
     sub.style.height     = 'auto';
