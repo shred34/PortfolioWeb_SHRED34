@@ -6,24 +6,14 @@ var FEATURED = [
   { name: 'Camille',                label: 'Wellness Electronic Device', labelFr: 'Dispositif de bien-être' },
   { name: 'Shredsauce Exploration', label: 'Edition & Interface',        labelFr: 'Édition & Interface' },
   { name: 'Tools',                  label: 'Web Tools',                  labelFr: 'Outils Web' },
-  { name: 'Idle Car',               label: 'Game',                       labelFr: 'Jeu' },
+  { name: 'Chroniques Parallèles',  label: '3D Animation',               labelFr: 'Animation 3D' },
   { name: 'Pluck',                  label: 'Sound Toy',                  labelFr: 'Jouet Sonore' },
-  { name: 'Tristan-Linder.ch',      label: 'Web Design',                labelFr: 'Design Web' },
+  { name: 'Idle Car',               label: 'Game',                       labelFr: 'Jeu' },
   { name: 'Wild Destroyer',         label: 'Generative Interface',       labelFr: 'Interface Générative' },
-  { name: 'Chroniques Parallèles',  label: '3D Animation',               labelFr: 'Animation 3D' }
+  { name: 'Tristan-Linder.ch',      label: 'Web Design',                labelFr: 'Design Web' }
 ];
 
 var CATEGORIES = [
-  { name: 'Interaction', nameFr: 'Interaction', page: 'interaction', label: 'More', labelFr: 'Plus', projects: [
-      { name: 'Gallium Switch',      label: 'Installation', labelFr: 'Installation' },
-      { name: '3-2-1-0',             label: 'Webtoy',       labelFr: 'Webtoy' },
-      { name: 'Webtoy Cam Lazer',    label: 'Webtoy',       labelFr: 'Webtoy' },
-      { name: 'Mickey Incremental',  label: 'Game',         labelFr: 'Jeu' },
-      { name: "Dad's Trauma House",  label: '3D Narrative', labelFr: 'Narration 3D' },
-      { name: 'Hyper',               label: '3D Narrative', labelFr: 'Narration 3D' },
-      { name: 'Memoryshell',         label: '3D Memory',    labelFr: 'Mémoire 3D' }
-    ]
-  },
   { name: '3D', nameFr: '3D', page: '3d', label: 'More', labelFr: 'Plus', projects: [
       { name: 'Printer Vomit',    label: '3D Sequence',    labelFr: 'Séquence 3D' },
       { name: 'Greenlab',         label: '3D Poster',      labelFr: 'Affiche 3D' },
@@ -37,10 +27,27 @@ var CATEGORIES = [
       { name: 'Alicia Keys',      label: 'Visualizer',     labelFr: 'Visualiseur' }
     ]
   },
+  { name: 'Installation', nameFr: 'Installation', page: 'installation', label: 'More', labelFr: 'Plus', projects: [
+      { name: 'Gallium Switch',        label: 'Installation',        labelFr: 'Installation' },
+      { name: 'AR Industrial Drawing', label: 'Interactive Drawing', labelFr: 'Dessin Interactif' }
+    ]
+  },
+  { name: 'Toys & Games', nameFr: 'Jouets & Jeux', page: 'game', label: 'More', labelFr: 'Plus', projects: [
+      { name: '3-2-1-0',             label: 'Webtoy',       labelFr: 'Webtoy' },
+      { name: 'Webtoy Cam Lazer',    label: 'Webtoy',       labelFr: 'Webtoy' },
+      { name: 'Mickey Incremental',  label: 'Game',         labelFr: 'Jeu' }
+    ]
+  },
   { name: 'Identity', nameFr: 'Identité', page: 'identity', label: 'More', labelFr: 'Plus', projects: [
       { name: 'CFF Refont',    label: 'New Design',       labelFr: 'Nouveau Design' },
       { name: 'Pink Link',     label: 'Chrome Extension', labelFr: 'Extension Chrome' },
       { name: 'Maison Jaffar', label: 'Branding',         labelFr: 'Identité Visuelle' }
+    ]
+  },
+  { name: 'Experience', nameFr: 'Expérience', page: 'experience', label: 'More', labelFr: 'Plus', projects: [
+      { name: "Dad's Trauma House",  label: '3D Narrative', labelFr: 'Narration 3D' },
+      { name: 'Hyper',               label: '3D Narrative', labelFr: 'Narration 3D' },
+      { name: 'Memoryshell',         label: '3D Memory',    labelFr: 'Mémoire 3D' }
     ]
   }
 ];
